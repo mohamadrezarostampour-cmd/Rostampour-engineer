@@ -1,5 +1,6 @@
-:root{--bg:#0b1220;--bg2:#121b2e;--card:#18233b;--line:#2b3a5c;--tx:#eaf0fb;--mut:#a9b7d3;--ac:#5eead4;--ac2:#fbbf24;--bad:#ff8a8a;--ok:#6ee7a0;--warn:#fcd34d}
-[data-th="light"]{--bg:#f4f6fb;--bg2:#fff;--card:#fff;--line:#c9d2e6;--tx:#10213f;--mut:#4a5a7a;--ac:#0b7a6e;--ac2:#9a5b00;--bad:#b3261e;--ok:#14663a;--warn:#8a5a00}
+:root{--bg:#0f1114;--bg2:#171a1f;--card:#1e2228;--line:#383e49;--tx:#f3f4f6;--mut:#b4bac6;--ac:#ff8a1f;--ac2:#ffc247;--bad:#ff8a8a;--ok:#6ee7a0;--warn:#fcd34d}
+[data-th="aqua"]{--bg:#0b1220;--bg2:#121b2e;--card:#18233b;--line:#2b3a5c;--tx:#eaf0fb;--mut:#a9b7d3;--ac:#5eead4;--ac2:#fbbf24}
+[data-th="light"]{--bg:#f4f6fb;--bg2:#fff;--card:#fff;--line:#c9d2e6;--tx:#10213f;--mut:#4a5a7a;--ac:#b84f00;--ac2:#7a4a00;--bad:#b3261e;--ok:#14663a;--warn:#8a5a00}
 [data-th="forest"]{--bg:#0d1a14;--bg2:#13261d;--card:#183126;--line:#2f5a45;--tx:#e9f5ee;--mut:#a8c7b5;--ac:#7ee0a8;--ac2:#f0c36a}
 [data-th="sapphire"]{--bg:#070b1c;--bg2:#0e1533;--card:#141d45;--line:#2a3a7a;--tx:#e8ecff;--mut:#a7b3e6;--ac:#8fb4ff;--ac2:#ffd27a}
 *{box-sizing:border-box}html{font-size:16px}
@@ -35,3 +36,28 @@ nav.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-t
 nav.bottom a{flex:1;text-align:center;color:var(--tx);text-decoration:none;padding:6px 2px;min-height:46px;font-size:14px}nav.bottom a.on{color:var(--ac);font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{header,nav.bottom,.tabs,button{display:none}body{background:#fff;color:#000}.card{border-color:#999;background:#fff}}
+
+header .hlogo{width:38px;height:38px;border-radius:10px}
+.hero{background:#fff;border-radius:16px;padding:10px;text-align:center;margin:6px 0}.hero img{max-width:100%;height:auto;max-height:150px}
+body.locked header.top,body.locked main,body.locked nav.bottom,body.locked footer{display:none}
+#login{display:none;position:fixed;inset:0;z-index:99;background:linear-gradient(140deg,#0f1114,#2a1405 60%,#7a3300);align-items:center;justify-content:center}
+body.locked #login{display:flex}
+.lbox{background:#fff;color:#10131a;border-radius:20px;padding:26px;width:min(92%,360px);display:flex;flex-direction:column;gap:12px;text-align:center;box-shadow:0 20px 60px #0008}
+.lbox h2{margin:0;color:#c24f00;font-family:Arial,sans-serif;font-size:22px}
+.lbox input:not([type=checkbox]){font:inherit;font-size:18px;padding:11px 14px;border:2px solid #e4d3c6;border-radius:12px;direction:ltr;text-align:center;background:#fff;color:#10131a;min-height:48px}
+.lbox label{font-size:14px;color:#5a4a3e}.lbox .btn{background:#ff7a00;color:#111;font-weight:800;border-color:#ff7a00;min-height:48px;font-size:18px}
+#lmsg{color:#b3261e;font-weight:800;min-height:22px}
+.lring{position:relative;width:112px;height:112px;margin:14px auto 6px;animation:lfloat 3s ease-in-out infinite}
+.lring::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid transparent;border-top-color:#ff7a00;border-right-color:#222;animation:lspin 1.6s linear infinite}
+.lring::after{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,#ff7a0055,transparent 70%);animation:lpulse 2.4s ease-in-out infinite;z-index:-1}
+.lring img{width:112px;height:112px;border-radius:24px;animation:lpop 1s cubic-bezier(.2,1.6,.4,1) both}
+.ltitle{display:flex;justify-content:center;flex-wrap:wrap;direction:ltr}.ltitle span{display:inline-block;opacity:0;transform:translateY(14px);animation:lletter .5s ease forwards;white-space:pre;animation-delay:calc(var(--i,0)*55ms + .4s)}
+.lsub{font-family:Arial,sans-serif;font-size:12px;color:#6b5a4c;letter-spacing:1px;opacity:0;animation:lletter .6s ease 1.7s forwards;direction:ltr}
+@keyframes lspin{to{transform:rotate(360deg)}}@keyframes lfloat{50%{transform:translateY(-5px)}}@keyframes lpulse{50%{opacity:.4;transform:scale(1.08)}}
+@keyframes lpop{from{transform:scale(.5);opacity:0}}@keyframes lletter{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.lring,.lring::before,.lring::after,.lring img,.ltitle span,.lsub{animation:none!important;opacity:1;transform:none}}
+.foot{text-align:center;color:var(--mut);font-size:13px;padding:0 0 70px}
+
+.sec .ic img{width:84px;height:84px;object-fit:cover;border-radius:14px;background:#fff;border:1px solid var(--line)}
+
+.fig{margin:12px 0;text-align:center}.fig img{max-width:100%;height:auto;border-radius:10px;background:#fff;border:1px solid var(--line)}.fig figcaption{font-size:.8rem;opacity:.75;margin-top:4px}

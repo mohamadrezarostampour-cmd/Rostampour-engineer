@@ -146,6 +146,7 @@ window.REG_OUTLINE = `
     کاهنده فشار | Pressure reducing
     نگهدارنده فشار | Pressure sustaining
   شیر هوا | Air valve
+  صافی‌ها | Strainers | strainers
   شیر شناور و برقی | Float & Solenoid
   عملگرها | Actuators
     الکتریکی | Electric
@@ -195,6 +196,7 @@ window.REG_OUTLINE = `
   پمپ فشار قوی | High-pressure pump
   بازیافت انرژی | Energy recovery
   پس‌تصفیه | Post-treatment
+  گندزدایی با ژاول | Disinfection (Hypochlorite) | disinfection
   رسوب و فولینگ | Scaling & Fouling
   شست‌وشوی CIP | CIP cleaning
   طراحی و پروجکشن | Design & Projection

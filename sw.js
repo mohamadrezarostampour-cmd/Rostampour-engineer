@@ -1,4 +1,4 @@
-const C='reg-v1';const A=['./','index.html','style.css','app.js','tree.js','calc.js','content-pump.js','manifest.json','icon-192.png','icon-512.png'];
+const C='reg-v4';const A=['./','index.html','style.css','app.js','tree.js','calc.js','content-pump.js','content-docs.js','img-relief-valve-parts.jpg','img-gate-valve-3d.jpg','img-valve-types.jpg','img-strainers.jpg','img-gate-valve-labels.jpg','img-control-valve-parts.jpg','img-symbols.jpg','img-relief-valve-test.jpg','manifest.json','login.js','logo.png','wordmark.png','ic-pump.png','ic-diesel.png','ic-valves.png','favicon.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(A.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r;}).catch(()=>caches.match(e.request)));});

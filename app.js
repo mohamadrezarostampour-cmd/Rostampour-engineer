@@ -8,19 +8,19 @@ const nodes={}, roots=[];
 (function(){const st=[];window.REG_OUTLINE.split('\n').forEach(l=>{if(!l.trim())return;const ind=l.match(/^ */)[0].length/2;const p=l.trim().split('|').map(x=>x.trim());
  const fa=p[0],en=p[1]||'';const isRoot=ind===0;const seg=(isRoot?p[2]:(p[2]&&/^[a-z0-9-]+$/.test(p[2])?p[2]:null))||slug(en.split('(')[0])||'n'+Math.random().toString(36).slice(2,6);
  const id=isRoot?seg:st[ind-1].id+'/'+seg;const nd={id,fa,en,ic:isRoot?p[3]:null,ch:[],par:isRoot?null:st[ind-1]};nodes[id]=nd;st[ind]=nd;st.length=ind+1;if(isRoot)roots.push(nd);else nd.par.ch.push(nd);});})();
-const C=window.REG_CONTENT;
+const C=window.REG_CONTENT;const IMG={pump:'ic-pump.png',diesel:'ic-diesel.png',valves:'ic-valves.png'};
 const filled=nd=>!!C[nd.id];
 const countAll=nd=>nd.ch.reduce((a,c)=>a+countAll(c),1), countFull=nd=>nd.ch.reduce((a,c)=>a+countFull(c),filled(nd)?1:0);
 const allNodes=Object.values(nodes);
 /* ---- theme ---- */
-const THEMES=['dark','light','forest','sapphire'];let th=LS.g('th','dark');const applyTh=()=>document.documentElement.setAttribute('data-th',th);applyTh();
+const THEMES=['ember','aqua','light','forest','sapphire'];let th=LS.g('th','ember');if(!THEMES.includes(th))th='ember';const applyTh=()=>document.documentElement.setAttribute('data-th',th);applyTh();
 /* ---- views ---- */
 const app=$('#app');
 function crumbs(nd){const a=[];for(let x=nd;x;x=x.par)a.unshift(x);return '<div class="crumb"><a href="#/">خانه</a>'+a.map(x=>' › <a href="#/'+x.id+'">'+esc(x.fa)+'</a>').join('')+'</div>';}
 function home(){
  const bk=LS.g('bk',[]).filter(i=>nodes[i]);
- app.innerHTML='<input class="search" id="q" type="search" placeholder="جست‌وجو: پمپ، NPSH، water hammer …" aria-label="جست‌وجو"><div id="sr"></div>'+
- '<div class="grid">'+roots.map(r=>'<a class="sec" href="#/'+r.id+'"><div class="ic">'+r.ic+'</div><b>'+esc(r.fa)+'</b><small>'+esc(r.en)+'</small><span class="cnt">'+countFull(r)+' / '+countAll(r)+' صفحه کامل</span></a>').join('')+'</div>'+
+ app.innerHTML='<div class="hero"><img src="wordmark.png" alt="ROSTERA — Rostampour Engineering, Reliability &amp; Automation"></div><input class="search" id="q" type="search" placeholder="جست‌وجو: پمپ، NPSH، water hammer …" aria-label="جست‌وجو"><div id="sr"></div>'+
+ '<div class="grid">'+roots.map(r=>'<a class="sec" href="#/'+r.id+'"><div class="ic">'+(IMG[r.id]?'<img src="'+IMG[r.id]+'" alt="">':r.ic)+'</div><b>'+esc(r.fa)+'</b><small>'+esc(r.en)+'</small><span class="cnt">'+countFull(r)+' / '+countAll(r)+' صفحه کامل</span></a>').join('')+'</div>'+
  '<div class="card"><h3>⭐ نشان‌شده‌ها</h3>'+(bk.length?bk.map(i=>'<a class="chip" href="#/'+i+'">'+esc(nodes[i].fa)+'</a>').join(' '):'<span class="empty">هنوز چیزی نشان نکرده‌اید.</span>')+'</div>'+
  '<div class="card"><h3>📘 وضعیت دانشنامه</h3><p>'+allNodes.length+' سرفصل تعریف شده؛ '+Object.keys(C).length+' صفحه محتوای کامل دارد. هر کاتالوگ/جزوه‌ای که بدهید به شاخهٔ درست اضافه می‌شود.</p></div>';
  const q=$('#q');q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();const out=$('#sr');if(t.length<2){out.innerHTML='';return;}
@@ -66,5 +66,6 @@ window.addEventListener('hashchange',route);
 $('#thb').onclick=()=>{th=THEMES[(THEMES.indexOf(th)+1)%THEMES.length];LS.s('th',th);applyTh();};
 route();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+$('.foot').innerHTML=(location.hash===''||true)?'<a href="#" id="lo" style="color:var(--ac)">خروج از حساب</a>':'';var lo=document.getElementById('lo');if(lo)lo.onclick=function(e){e.preventDefault();window.REGLogout&&REGLogout();};
 window.__REG={nodes,roots};
 })();
