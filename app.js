@@ -8,7 +8,7 @@ const nodes={}, roots=[];
 (function(){const st=[];window.REG_OUTLINE.split('\n').forEach(l=>{if(!l.trim())return;const ind=l.match(/^ */)[0].length/2;const p=l.trim().split('|').map(x=>x.trim());
  const fa=p[0],en=p[1]||'';const isRoot=ind===0;const seg=(isRoot?p[2]:(p[2]&&/^[a-z0-9-]+$/.test(p[2])?p[2]:null))||slug(en.split('(')[0])||'n'+Math.random().toString(36).slice(2,6);
  const id=isRoot?seg:st[ind-1].id+'/'+seg;const nd={id,fa,en,ic:isRoot?p[3]:null,ch:[],par:isRoot?null:st[ind-1]};nodes[id]=nd;st[ind]=nd;st.length=ind+1;if(isRoot)roots.push(nd);else nd.par.ch.push(nd);});})();
-const C=window.REG_CONTENT;const IMG={pump:'ic-pump.png',diesel:'ic-diesel.png',valves:'ic-valves.png'};
+const C=window.REG_CONTENT;const IMG={pump:'ic-pump.png',diesel:'ic-diesel.png',valves:'ic-valves.png',compressor:'ic-compressor.png',piping:'ic-piping.png',ro:'ic-ro.png'};
 const filled=nd=>!!C[nd.id];
 const countAll=nd=>nd.ch.reduce((a,c)=>a+countAll(c),1), countFull=nd=>nd.ch.reduce((a,c)=>a+countFull(c),filled(nd)?1:0);
 const allNodes=Object.values(nodes);

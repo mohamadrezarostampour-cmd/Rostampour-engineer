@@ -80,6 +80,7 @@ window.REG_OUTLINE = `
   استانداردها | Standards (ISO 9906, API 610, ISO 5199, HI, AWWA)
 دیزل | Diesel Engine | diesel | ⚙️
   اصول کار | Fundamentals
+  راه‌اندازی و خاموش‌کردن | Start-up & Shutdown | startup-shutdown
   اجزای موتور | Engine components
     بلوک و سرسیلندر | Block & Head
     پیستون و لنگ | Piston & Crankshaft
@@ -96,8 +97,11 @@ window.REG_OUTLINE = `
   دیزل‌ژنراتور | Diesel generator
     انتخاب ظرفیت | Genset sizing
     ATS و موازی‌سازی | ATS & Paralleling
+    مشخصات فنی ژنراتور اضطراری | Emergency genset specs | genset-specs
+    ژنراتور (آلترناتور) | Alternator | alternator
   پمپ آتش‌نشانی دیزلی | Diesel fire pump (NFPA 20)
   نگهداری دوره‌ای | Preventive maintenance
+    سرویس بر اساس ساعت کار | Service intervals | service-intervals
   عیب‌یابی | Troubleshooting
   آلایندگی | Emissions
   استانداردها | Standards (ISO 8528, ISO 3046)
@@ -128,11 +132,14 @@ window.REG_OUTLINE = `
     پروانه‌ای | Butterfly
     پلاگ | Plug
     کارد (نایف‌گیت) | Knife gate
+    قطع اضطراری وزنه‌ای | Emergency weight-hydraulic valve | emergency-weight
   شیرهای تنظیم | Regulating valves
     گلوب | Globe
     سوزنی | Needle
     دیافراگمی | Diaphragm
+    هالوجت (مخروطی) | Hollow-jet (cone) valve | hollow-jet
   شیر کنترل | Control valve
+    شیر کنترل اتوماتیک هیدرولیکی | Automatic hydraulic control valve | auto-hydraulic
     Cv و Kv | Cv & Kv sizing
     مشخصه جریان | Flow characteristics
     کاویتاسیون و فلشینگ | Cavitation & Flashing
@@ -141,10 +148,12 @@ window.REG_OUTLINE = `
     لولایی | Swing
     دو‌صفحه‌ای | Dual-plate
     نازل / بی‌صدا | Nozzle / Silent
+    وزنه‌ای / ترمزدار | Tilting-disc with counterweight | tilting-disc
   شیرهای ایمنی و فشار | Safety & Pressure valves
     ایمنی / تخلیه فشار | Safety / Relief
     کاهنده فشار | Pressure reducing
     نگهدارنده فشار | Pressure sustaining
+    ضربه‌گیر قوچ | Surge anticipator | surge-anticipator
   شیر هوا | Air valve
   صافی‌ها | Strainers | strainers
   شیر شناور و برقی | Float & Solenoid
@@ -154,6 +163,7 @@ window.REG_OUTLINE = `
     هیدرولیکی | Hydraulic
   مواد و تریم | Materials & Trim
   اتصالات انتهایی | End connections
+    اتصال قابل پیاده‌شدن | Dismantling joint | dismantling-joint
   رده‌های فشار | Pressure classes (PN, ASME)
   آب‌بندی و نشتی | Sealing & Leakage
   انتخاب شیر | Valve selection
